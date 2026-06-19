@@ -1,0 +1,32 @@
+[versions]
+#noinspection UnusedVersionCatalogEntry
+minSdk = "26"
+#noinspection UnusedVersionCatalogEntry
+compileSdk = "37"
+#noinspection UnusedVersionCatalogEntry
+targetSdk = "37"
+
+
+agp = "9.2.1"
+
+# https://github.com/JetBrains/kotlin
+kotlin = "2.3.0"
+kotlinxCoroutinesCore = "1.11.0"
+uiGraphics = "1.11.3"
+transition = "1.7.0"
+
+timber = "5.0.1"
+
+# https://github.com/vanniktech/gradle-maven-publish-plugin
+vanniktech-maven = "0.36.0"
+
+[libraries]
+androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics", version.ref = "uiGraphics" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesCore" }
+androidx-transition = { module = "androidx.transition:transition", version.ref = "transition" }
+timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+
+[plugins]
+android-library = { id = "com.android.library", version.ref = "agp" }
+vanniktech-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech-maven"}
+
