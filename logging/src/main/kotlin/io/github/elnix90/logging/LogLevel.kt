@@ -1,9 +1,9 @@
-package org.elnix.dragonlauncher.logging
+package io.github.elnix90.logging
 
 import android.util.Log
 import androidx.compose.ui.graphics.Color
 
-val Int.logLevelName: String
+public val Int.logLevelName: String
     get() = when (this.coerceIn(2..7)) {
         Log.VERBOSE -> "Verbose"
         Log.DEBUG -> "Debug"
@@ -13,7 +13,7 @@ val Int.logLevelName: String
         else -> "No Logging"
     }
 
-val Int.logLevelChar: Char
+public val Int.logLevelChar: Char
     get() = when (this.coerceIn(2..7)) {
         Log.VERBOSE -> 'V'
         Log.DEBUG -> 'D'
@@ -23,9 +23,7 @@ val Int.logLevelChar: Char
         else -> '?'
     }
 
-
-
-val Char.logLevel: Int?
+public val Char.logLevel: Int?
     get() = when (this.uppercaseChar()) {
         'V' -> Log.VERBOSE
         'D' -> Log.DEBUG
@@ -35,8 +33,7 @@ val Char.logLevel: Int?
         else -> null
     }
 
-
-val Int.logLevelColor: Color?
+public val Int.logLevelColor: Color?
     get() = when (this.coerceIn(2..7)) {
         Log.VERBOSE -> Color.LightGray
         Log.DEBUG -> Color.Cyan

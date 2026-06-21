@@ -1,6 +1,6 @@
-package org.elnix.dragonlauncher.logging
+package io.github.elnix90.logging
 
-data class LogAlert(
+public data class LogAlert(
     val level: Int,
     val message: String,
     val timestamp: Long = System.currentTimeMillis()

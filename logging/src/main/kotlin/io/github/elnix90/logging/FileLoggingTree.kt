@@ -1,4 +1,4 @@
-package org.elnix.dragonlauncher.logging
+package io.github.elnix90.logging
 
 import android.content.Context
 import android.util.Log
@@ -15,15 +15,16 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentLinkedQueue
+import kotlin.time.Duration.Companion.milliseconds
 
-class FileLoggingTree(
+public class FileLoggingTree(
     ctx: Context,
     private val onHighPriorityLog: (level: Int, message: String) -> Unit
 ) : Timber.Tree() {
 
-    var snackBarLogLevel = 7 // No Logging
-    var filesLogsLevel = Log.DEBUG
-    var filterTag: String = ""
+    public var snackBarLogLevel: Int = 7 // No Logging
+    public var filesLogsLevel: Int = Log.DEBUG
+    public var filterTag: String = ""
 
     private val logDir = File(ctx.filesDir, "logs").apply { if (!exists()) mkdirs() }
     private val logQueue = ConcurrentLinkedQueue<String>()
@@ -84,7 +85,7 @@ class FileLoggingTree(
     private fun startFlushJob() {
         scope.launch {
             while (isActive) {
-                delay(5000) // Flush toutes les 5 secondes même si peu de logs
+                delay(5000.milliseconds) // Flush toutes les 5 secondes même si peu de logs
                 flush()
             }
         }
@@ -116,11 +117,11 @@ class FileLoggingTree(
         }
     }
 
-    fun getAllLogFiles(): List<File> {
+    public fun getAllLogFiles(): List<File> {
         return logDir.listFiles()?.filter { it.name.startsWith("dragon_logs_") }?.toList() ?: emptyList()
     }
 
-    fun clearAllLogs() {
+    public fun clearAllLogs() {
         logDir.listFiles()?.forEach { it.delete() }
         rotateFile()
     }

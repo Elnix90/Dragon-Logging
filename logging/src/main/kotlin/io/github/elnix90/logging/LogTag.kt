@@ -1,7 +1,7 @@
-package org.elnix.dragonlauncher.logging
+package io.github.elnix90.logging
 
 /** Used to force consistency across logs, to avoid Yoan's vibecoding to create logs with hard coded tags */
 @JvmInline
-value class LogTag internal constructor(
-    val tag: String
+public value class LogTag (
+    public val tag: String
 )

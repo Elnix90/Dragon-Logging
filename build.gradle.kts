@@ -5,7 +5,7 @@ plugins {
 
 allprojects {
     group = "io.github.elnix90.logging"
-    version = "1.0.0"
+    version = "1.0.1"
 }
 
 subprojects {

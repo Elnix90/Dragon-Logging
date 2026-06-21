@@ -7,10 +7,11 @@ plugins {
 
 kotlin {
     jvmToolchain(21)
+    explicitApi()
 }
 
 extensions.configure<LibraryExtension> {
-    namespace = "org.elnix.dragonlauncher.logging"
+    namespace = "org.github.elnix90.logging"
 
     compileSdk {
         version = release(libs.versions.compileSdk.get().toInt())
