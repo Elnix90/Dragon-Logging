@@ -27,10 +27,12 @@ public inline fun logE(tag: LogTag, throwable: Throwable, message: () -> String)
     Timber.tag(tag.tag).e(throwable, message())
 }
 
+@Deprecated("This function shouldn't be kept in the app for release")
 public inline fun logWtf(tag: LogTag, throwable: Throwable? = null, message: () -> String) {
     Timber.tag(tag.tag).wtf(throwable, message())
 }
 
+@Deprecated("This function shouldn't be kept in the app for release")
 public inline fun logWtf(throwable: Throwable? = null, message: () -> String) {
     Timber.tag(WTF_TAG.tag).wtf(throwable, message())
 }
